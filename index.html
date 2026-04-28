@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jazz Kissa Blue Moon</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #0e0c0a;
+    --bg2: #161410;
+    --bg3: #1e1b17;
+    --gold: #b8964a;
+    --gold2: #d4aa62;
+    --text: #e8e0d4;
+    --muted: #7a7268;
+    --border: #2a2520;
+  }
+  body { background: var(--bg); color: var(--text); font-family: 'Georgia', serif; min-height: 100vh; }
+
+  header { padding: 3rem 2rem 2rem; text-align: center; border-bottom: 1px solid var(--border); position: relative; }
+  .lang-toggle { position: absolute; top: 1.5rem; right: 1.5rem; display: flex; }
+  .lang-btn { background: none; border: 1px solid var(--border); color: var(--muted); font-size: 11px; letter-spacing: 0.08em; padding: 5px 12px; cursor: pointer; transition: all 0.2s; font-family: inherit; }
+  .lang-btn:first-child { border-radius: 4px 0 0 4px; }
+  .lang-btn:last-child { border-radius: 0 4px 4px 0; border-left: none; }
+  .lang-btn.active { background: var(--border); color: var(--gold); }
+
+  .logo-line { font-size: 10px; letter-spacing: 0.35em; color: var(--gold); text-transform: uppercase; margin-bottom: 0.6rem; }
+  h1 { font-size: 1.7rem; font-weight: normal; letter-spacing: 0.15em; color: var(--text); line-height: 1.4; }
+  .tagline { font-size: 11px; color: var(--muted); letter-spacing: 0.05em; margin-top: 0.8rem; line-height: 1.9; max-width: 480px; margin-left: auto; margin-right: auto; }
+
+  nav { display: flex; justify-content: center; border-bottom: 1px solid var(--border); }
+  .nav-btn { background: none; border: none; color: var(--muted); font-size: 11px; letter-spacing: 0.15em; padding: 1rem 1.6rem; cursor: pointer; transition: all 0.2s; font-family: inherit; position: relative; text-transform: uppercase; }
+  .nav-btn.active { color: var(--gold); }
+  .nav-btn.active::after { content: ''; position: absolute; bottom: 0; left: 20%; right: 20%; height: 1px; background: var(--gold); }
+  .nav-btn:hover { color: var(--gold2); }
+
+  main { max-width: 680px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .section-header { margin-bottom: 2rem; }
+  .section-title { font-size: 1.1rem; letter-spacing: 0.15em; color: var(--gold); font-weight: normal; margin-bottom: 0.3rem; }
+  .section-sub { font-size: 11px; color: var(--muted); letter-spacing: 0.1em; }
+
+  .card { background: var(--bg2); border: 1px solid var(--border); border-radius: 2px; padding: 1.5rem; margin-bottom: 1px; transition: border-color 0.2s; }
+  .card:hover { border-color: #3a342e; }
+  .card + .card { border-top: none; }
+  .card-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 0.75rem; }
+  .tag { font-size: 9px; letter-spacing: 0.2em; padding: 3px 8px; border: 1px solid; text-transform: uppercase; }
+  .tag-news { color: #6080a0; border-color: #1e3040; background: #101820; }
+  .tag-menu { color: var(--gold); border-color: #3d3020; background: #1a1610; }
+  .date { font-size: 11px; color: var(--muted); letter-spacing: 0.08em; }
+  .card-title { font-size: 1rem; letter-spacing: 0.05em; color: var(--text); margin-bottom: 0.5rem; line-height: 1.5; }
+  .card-body { font-size: 13px; color: var(--muted); line-height: 1.9; }
+
+  .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; }
+  .menu-card { background: var(--bg2); border: 1px solid var(--border); padding: 1.5rem; transition: border-color 0.2s; }
+  .menu-card:hover { border-color: #3a342e; }
+  .menu-label { font-size: 9px; letter-spacing: 0.25em; color: var(--gold); text-transform: uppercase; margin-bottom: 0.6rem; }
+  .menu-name { font-size: 1rem; color: var(--text); margin-bottom: 0.3rem; letter-spacing: 0.05em; }
+  .menu-name-en { font-size: 11px; color: var(--muted); font-style: italic; margin-bottom: 0.8rem; }
+  .menu-desc { font-size: 12px; color: var(--muted); line-height: 1.7; }
+  .menu-price { font-size: 13px; color: var(--gold); margin-top: 1rem; letter-spacing: 0.05em; }
+
+  .hours-block { background: var(--bg2); border: 1px solid var(--border); padding: 2rem; margin-bottom: 1px; }
+  .hours-row-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-bottom: 1px; }
+  .hours-cell { background: var(--bg2); border: 1px solid var(--border); padding: 1.5rem; text-align: center; }
+  .hours-day { font-size: 11px; letter-spacing: 0.2em; color: var(--muted); text-transform: uppercase; margin-bottom: 0.4rem; }
+  .hours-time { font-size: 1.2rem; color: var(--text); letter-spacing: 0.1em; }
+  .hours-note { font-size: 12px; color: var(--muted); line-height: 1.8; margin-top: 0.5rem; }
+  .link { color: var(--gold); text-decoration: none; border-bottom: 1px solid #3d3020; transition: color 0.2s; }
+  .link:hover { color: var(--gold2); }
+
+  .divider { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+  footer { text-align: center; padding: 2rem; font-size: 10px; letter-spacing: 0.15em; color: var(--muted); border-top: 1px solid var(--border); line-height: 2; }
+  .gold-dot { color: var(--gold); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('ja')" id="btn-ja">JA</button>
+    <button class="lang-btn" onclick="setLang('en')" id="btn-en">EN</button>
+  </div>
+  <div class="logo-line">Jazz Kissa</div>
+  <h1>BLUE MOON</h1>
+  <div class="tagline ja">落ち着いた大人の空間で、香り高いサイフォン珈琲と読書、<br>ヴィンテージオーディオで聴くモダンジャズで没入の喫茶時間を</div>
+  <div class="tagline en" style="display:none">Siphon coffee, good books, and modern jazz on vintage audio.<br>A quiet retreat for grown-ups.</div>
+</header>
+
+<nav>
+  <button class="nav-btn active" onclick="showSection('news', this)">
+    <span class="ja">お知らせ</span><span class="en" style="display:none">News</span>
+  </button>
+  <button class="nav-btn" onclick="showSection('menu', this)">
+    <span class="ja">メニュー</span><span class="en" style="display:none">Menu</span>
+  </button>
+  <button class="nav-btn" onclick="showSection('hours', this)">
+    <span class="ja">営業情報</span><span class="en" style="display:none">Hours</span>
+  </button>
+</nav>
+
+<main>
+
+  <!-- NEWS -->
+  <div class="section active" id="section-news">
+    <div class="section-header">
+      <div class="section-title ja">お知らせ</div>
+      <div class="section-title en" style="display:none">News</div>
+    </div>
+
+    <div class="card">
+      <div class="card-meta">
+        <span class="tag tag-news">お知らせ</span>
+        <span class="date">2025.04.28</span>
+      </div>
+      <div class="card-title ja">休業日のご案内について</div>
+      <div class="card-title en" style="display:none">About Closure Days</div>
+      <div class="card-body ja">当店は不定休のため、休業日はGoogleマップおよびInstagramにてご案内しております。ご来店の前にご確認いただけますと幸いです。</div>
+      <div class="card-body en" style="display:none">As our days off are irregular, please check our Google Maps listing or Instagram for the latest closure information before visiting.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-meta">
+        <span class="tag tag-news">お知らせ</span>
+        <span class="date">2025.04.01</span>
+      </div>
+      <div class="card-title ja">Blue Moonについて</div>
+      <div class="card-title en" style="display:none">About Blue Moon</div>
+      <div class="card-body ja">サイフォンで丁寧に淹れた珈琲と、ヴィンテージオーディオで奏でるモダンジャズ。静かな時間の流れる喫茶店です。どうぞごゆっくりお過ごしください。</div>
+      <div class="card-body en" style="display:none">Carefully brewed siphon coffee alongside modern jazz on vintage audio equipment. A place where time moves slowly. Please make yourself at home.</div>
+    </div>
+  </div>
+
+  <!-- MENU -->
+  <div class="section" id="section-menu">
+    <div class="section-header">
+      <div class="section-title ja">メニュー</div>
+      <div class="section-title en" style="display:none">Menu</div>
+      <div class="section-sub ja">すべてサイフォン式でお淹れします</div>
+      <div class="section-sub en" style="display:none">All coffee brewed by siphon</div>
+    </div>
+
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="menu-label ja">コーヒー</div>
+        <div class="menu-label en" style="display:none">Coffee</div>
+        <div class="menu-name ja">スペシャルティコーヒー</div>
+        <div class="menu-name en" style="display:none">Speciality Coffee</div>
+        <div class="menu-name-en">Siphon Brewed</div>
+        <div class="menu-desc ja">産地にこだわった豆をサイフォンで丁寧に抽出。その日の一杯をどうぞ。</div>
+        <div class="menu-desc en" style="display:none">Single-origin beans, carefully extracted by siphon. Today's finest cup.</div>
+        <div class="menu-price">¥ 750</div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-label ja">コーヒー</div>
+        <div class="menu-label en" style="display:none">Coffee</div>
+        <div class="menu-name ja">カフェラテ</div>
+        <div class="menu-name en" style="display:none">Café Latte</div>
+        <div class="menu-name-en">Espresso &amp; Steamed Milk</div>
+        <div class="menu-desc ja">まろやかなミルクと深みのあるエスプレッソ。静かな午後のひとときに。</div>
+        <div class="menu-desc en" style="display:none">Smooth steamed milk with a rich espresso base. For a quiet afternoon.</div>
+        <div class="menu-price">¥ 750</div>
+      </div>
+
+      <div class="menu-card" style="grid-column: 1 / -1; max-width: 50%;">
+        <div class="menu-label ja">ティー</div>
+        <div class="menu-label en" style="display:none">Tea</div>
+        <div class="menu-name ja">アールグレイ</div>
+        <div class="menu-name en" style="display:none">Earl Grey Tea</div>
+        <div class="menu-name-en">Loose Leaf, Pot Served</div>
+        <div class="menu-desc ja">上質なベルガモットの香りが広がる定番の紅茶。ポットでご提供します。</div>
+        <div class="menu-desc en" style="display:none">Classic bergamot-scented black tea, served in a pot.</div>
+        <div class="menu-price">¥ 700</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOURS -->
+  <div class="section" id="section-hours">
+    <div class="section-header">
+      <div class="section-title ja">営業情報</div>
+      <div class="section-title en" style="display:none">Hours &amp; Access</div>
+    </div>
+
+    <div class="hours-row-grid">
+      <div class="hours-cell">
+        <div class="hours-day ja">営業時間</div>
+        <div class="hours-day en" style="display:none">Open</div>
+        <div class="hours-time">13:00 – 17:30</div>
+      </div>
+      <div class="hours-cell">
+        <div class="hours-day ja">定休日</div>
+        <div class="hours-day en" style="display:none">Days Off</div>
+        <div class="hours-time" style="font-size:1rem" class="ja">不定休</div>
+        <div class="hours-time" style="font-size:1rem;display:none" class="en">Irregular</div>
+      </div>
+    </div>
+
+    <div class="hours-block">
+      <div class="hours-day ja" style="margin-bottom:0.8rem">休業日のご確認</div>
+      <div class="hours-day en" style="display:none;margin-bottom:0.8rem">Check Closure Days</div>
+      <div class="hours-note ja">
+        休業日は不定のため、事前にご確認のうえご来店ください。<br>
+        <a href="https://maps.google.com" class="link">Google マップ</a> または
+        <a href="https://instagram.com" class="link">Instagram</a> にて随時ご案内しております。
+      </div>
+      <div class="hours-note en" style="display:none">
+        Closure days vary. Please check before visiting.<br>
+        Updates are posted on <a href="https://maps.google.com" class="link">Google Maps</a> and
+        <a href="https://instagram.com" class="link">Instagram</a>.
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="hours-block">
+      <div class="hours-day ja" style="margin-bottom:0.8rem">アクセス</div>
+      <div class="hours-day en" style="display:none;margin-bottom:0.8rem">Access</div>
+      <div class="hours-note ja">
+        静岡県熱海市銀座 5-9<br>
+      </div>
+      <div class="hours-note en" style="display:none">
+        5-9 Ginza, Atami, Shizuoka<br>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <span class="gold-dot">—</span>&nbsp; Jazz Kissa Blue Moon &nbsp;<span class="gold-dot">—</span><br>
+  静岡県熱海市銀座 5-9
+</footer>
+
+<script>
+let lang = 'ja';
+function setLang(l) {
+  lang = l;
+  document.querySelectorAll('.ja').forEach(el => el.style.display = l === 'ja' ? '' : 'none');
+  document.querySelectorAll('.en').forEach(el => el.style.display = l === 'en' ? '' : 'none');
+  document.getElementById('btn-ja').classList.toggle('active', l === 'ja');
+  document.getElementById('btn-en').classList.toggle('active', l === 'en');
+}
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('section-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
